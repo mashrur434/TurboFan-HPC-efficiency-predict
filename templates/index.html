@@ -1,0 +1,224 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TurboFan Efficiency   Predictor</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+      body {
+        background-color: #2c2f33;
+        color: #000;
+      }
+      .card {
+        margin-top: 60px;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+      .btn-primary {
+        background-color: #007bff;
+        border: none;
+      }
+      
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="card p-4">
+        <h2 class="text-center mb-5">Welcome to TurboFan Efficiency  Predictor</h2>
+        <form action="/predict" method="post">
+
+          <!-- Carat (Left) and Cut (Right) -->
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label for="NetThrust_kN" class="form-label">Select NetThrust(kN)</label>
+               <input type="number" class="form-control" name="NetThrust" id="NetThrust" step="0.001"  placeholder="Enter NetThrust" required>
+              
+            </div>
+
+            <div class="col-md-6">
+              <label for="CoreNozzleGrossThrust_kN" class="form-laCoreNozzlebel">Select CoreNozzleGrossThrust(kN)</label>
+               <input type="number" class="form-control" name="CoreNozzle" id="CoreNozzle"   placeholder="Enter CoreNozzleGrossThrust" required>
+            </div>
+          </div>
+
+          
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label for="BypassNozzleGrossThrust" class="form-label">Select BypassNozzleGrossThrust(KN)</label>
+               <input type="number" class="form-control" name="BypassNozzle" id="BypassNozzle" step="0.001"  placeholder="Enter BypassNozzleGrossThrust" required>
+            
+                     
+            </div>
+
+             <div class="col-md-6">
+              
+                <label for="Sp.FuelConsumption" class="form-label">Select Sp.FuelConsumption(g/(kN*s))</label>
+               <input type="number" class="form-control" name="FuelConsumption" id="Sp.FuelConsumption" step="0.001"  placeholder="Enter Sp.FuelConsumption" required>
+               
+            </div>
+          </div>
+
+           <div class="row mb-4">
+            <div class="col-md-6">
+               
+                <label for="SpecificThrust" class="form-label">Select SpecificThrust(m/s)</label>
+               <input type="number" class="form-control" name="SpecificThrust" id="SpecificThrust" step="0.00001"  placeholder="Enter SpecificThrust" required>
+                
+              
+            </div>
+
+             <div class="col-md-6">
+              
+                <label for="CoreNozzleVel.V8" class="form-label">Select CoreNozzleVel.V8(m/s)</label>
+               <input type="number" class="form-control" name="CoreNozzleVel" id="CoreNozzleVel" step="0.00001"  placeholder="Enter CoreNozzleVel.V8_m/s" required>
+                
+                
+            </div>
+              
+          </div>
+
+           <div class="row mb-4">
+            <div class="col-md-6">
+              
+                <label for="CoreNozzlePressureRatio" class="form-label">Select CoreNozzlePressureRatio</label>
+               <input type="number" class="form-control" name="CoreNozzlePressureRatio" id="CoreNozzlePressureRatio" step="0.00001"  placeholder="Enter CoreNozzlePressureRatio" required>
+                </div>
+                
+
+                     
+            
+
+             <div class="col-md-6">
+                <label for="BypassNozzleVel.V18" class="form-label">Select BypassNozzleVel.V18(m/s)</label>
+               <input type="number" class="form-control" name="BypassNozzleVel" id="BypassNozzleVel" step="0.00001"  placeholder="Enter BypassNozzleVel.V18" required>
+                
+                
+            </div>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-6">
+              
+                <label for="BypassNozzlePressureRatio" class="form-label">Select BypassNozzlePressureRatio</label>
+               <input type="number" class="form-control" name="BypassNozzlePressureRatio" id="BypassNozzlePressureRatio" step="0.00001"  placeholder="Enter BypassNozzlePressureRatio" required>
+                </div>
+                
+
+                     
+            
+
+             <div class="col-md-6">
+                <label for="BurnerEfficiency" class="form-label">Select BurnerEfficiency</label>
+               <input type="number" class="form-control" name="BurnerEfficiency" id="BurnerEfficiency" step="0.00001"  placeholder="Enter BurnerEfficiency" required>
+                
+                
+            </div>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-6">
+              
+                <label for="EnginePressureRatio" class="form-label">Select EnginePressureRatio(P5/P2)</label>
+               <input type="number" class="form-control" name="EnginePressureRatio" id="EnginePressureRatio" step="0.00001"  placeholder="Enter EnginePressureRatio" required>
+                </div>
+                
+
+                     
+            
+
+             <div class="col-md-6">
+                <label for="HPSpoolSpeed" class="form-label">Select HPSpoolSpeed(RPM)</label>
+               <input type="number" class="form-control" name="HPSpoolSpeed" id="HPSpoolSpeed" step="0.00001"  placeholder="Enter HPSpoolSpeed" required>
+                
+                
+            </div>
+          </div>
+
+           <div class="row mb-4">
+            <div class="col-md-6">
+              
+                <label for="LPSpoolSpeed" class="formLPSpoolSpeed-label">Select LPSpoolSpeed(RPM)</label>
+               <input type="number" class="form-control" name="LPSpoolSpeed" id="LPSpoolSpeed" step="0.00001"  placeholder="Enter LPSpoolSpeed" required>
+                </div>
+                
+
+                     
+            
+
+             <div class="col-md-6">
+                <label for="FuelFlow" class="form-label">Select FuelFlow(kg/s)</label>
+               <input type="number" class="form-control" name="FuelFlow" id="FuelFlow" step="0.00001"  placeholder="Enter FuelFlow" required>
+                
+                
+            </div>
+          </div>
+         
+          <div class="row mb-4">
+            <div class="col-md-6">
+              
+                <label for="LPTExitPressure" class="form-label">Select LPTExitPressure(P5_kPA)</label>
+               <input type="number" class="form-control" name="LPTExitPressure" id="LPTExitPressure" step="0.00001"  placeholder="Enter LPTExitPressure" required>
+                </div>
+                
+
+                     
+            
+
+             <div class="col-md-6">
+                <label for="LPTExitTemperature" class="form-label">Select LPTExitTemperature(T5_K)</label>
+               <input type="number" class="form-control" name="LPTExitTemperature" id="LPTExitTemperature" step="0.00001"  placeholder="Enter LPTExitTemperature" required>
+                
+                
+            </div>
+          </div>
+
+          
+          
+
+          <!-- Predict Button -->
+          <div class="row mb-5">
+            <div class="col-md-12">
+              <button type="submit" class="btn btn-primary w-100" onclick="send_data()">Predict TurboFan Efficiency</button>
+            </div>
+          </div>
+        </form>
+        {% if prediction_text %}
+             <h3 style="color:blue; margin-top:20px;">{{ prediction_text }}</h3>
+         {% endif %}
+       <div class="text-center mt-4">
+          <h4 id="prediction" class="text-success"></h4>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function form_handler(event) {
+        event.preventDefault();
+      }
+
+      function send_data() {
+        document.querySelector('form').addEventListener("submit", form_handler);
+        var fd = new FormData(document.querySelector('form'));
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', '/predict', true);
+        document.getElementById("prediction").innerHTML = "Please wait... Predicting Efficiency...";
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState === XMLHttpRequest.DONE) {
+            document.getElementById("prediction").innerHTML = "Prediction: " + xhr.responseText;
+          }
+        };
+        xhr.onload=function(){};
+        xhr.send(fd)
+      }
+    </script>
+  </body>
+</html>
+
+    
+  
